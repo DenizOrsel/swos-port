@@ -278,9 +278,9 @@ void HotseatCareerManager::refreshTeamSelectionMenu(uint32_t menuOffset)
     int statusOrd = isFriendly ? 77 : 58;
 
     if (!isFriendly) {
-        uint32_t selLeagueText = *reinterpret_cast<const uint32_t *>(&SwosVM::g_memByte[329642]); // selectedTeamText
+        uint32_t selLeagueText = *reinterpret_cast<const uint32_t *>(&SwosVM::g_memByte[329618]); // selectedTeamText
         if (selLeagueText != 0) {
-            *reinterpret_cast<uint32_t *>(&SwosVM::g_memByte[329654]) = selLeagueText; // gameTypeStr
+            *reinterpret_cast<uint32_t *>(&SwosVM::g_memByte[329630]) = selLeagueText; // gameTypeStr
         }
         uint8_t loadedCountry = SwosVM::g_memByte[316568]; // lastLoadedExtNumber
         if (loadedCountry < 0xFE) {
@@ -814,7 +814,7 @@ void startCareerMode()
         mgr.setWizardAdvanced(false);
         mgr.applyWizardDefaultsToVm(p);
 
-        A6 = 483353; // careerMenu
+        A6 = CareerOffsets::kCareerMenu; // careerMenu
         SWOS::ShowMenu();
 
         if (!mgr.wizardAdvanced()) {
@@ -938,7 +938,7 @@ void startCareerMode()
             numPlayers, std::max(1, mgr.worldCount()), firstTurnPlayer + 1);
 
     swos.g_exitMenu = 0;
-    A6 = 482233; // contestMenu
+    A6 = CareerOffsets::kContestMenu; // contestMenu
     SWOS::ShowMenu();
     CommonMenuExit();
 }

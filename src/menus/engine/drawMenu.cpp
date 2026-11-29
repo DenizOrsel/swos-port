@@ -63,7 +63,7 @@ void drawMenu(bool updateScreen /* = true */)
     if (HotseatCareerManager::get().isActive()) {
         auto packed = getCurrentPackedMenu();
         uint32_t offset = (packed && SwosVM::isSwosPtr(packed)) ? SwosVM::ptrToOffset(packed) : 0;
-        if (offset == 496147 && getCurrentMenu()->numEntries > 1 &&
+        if (offset == CareerOffsets::kDiyLeagueTournamentMenu && getCurrentMenu()->numEntries > 1 &&
             HotseatCareerManager::get().numPlayers() > 1 &&
             HotseatCareerManager::get().canEndTurn()) {
             // Hide entries 2..8 so Entry 1 ("END TURN", x=0..202) stays unobstructed;
@@ -111,7 +111,7 @@ void drawMenu(bool updateScreen /* = true */)
         HotseatCareerManager::get().anyEuroCupActive() &&
         !HotseatCareerManager::get().inPlayMatchFlow()) {
         auto packed = getCurrentPackedMenu();
-        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == 482233) {
+        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == CareerOffsets::kContestMenu) {
             int euroIdx = HotseatCareerManager::get().activePlayer().euroCupIndex;
             if (euroIdx >= 0)
                 HotseatCareerManager::get().activateEuroCup(euroIdx, false);
@@ -123,7 +123,7 @@ void drawMenu(bool updateScreen /* = true */)
 #ifndef SWOS_TEST
     {
         auto packed = getCurrentPackedMenu();
-        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == 482233 &&
+        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == CareerOffsets::kContestMenu &&
             (swos.g_gameType == kGameTypeCareer || swos.g_gameType == kGameTypeSeason)) {
             SDL_Renderer *r = getRenderer();
             if (r) {
@@ -188,7 +188,7 @@ void drawMenuItem(MenuEntry *entry)
 
     if (HotseatCareerManager::get().isActive()) {
         auto packed = getCurrentPackedMenu();
-        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == 496147) {
+        if (packed && SwosVM::isSwosPtr(packed) && SwosVM::ptrToOffset(packed) == CareerOffsets::kDiyLeagueTournamentMenu) {
             if (HotseatCareerManager::get().numPlayers() > 1 &&
                 HotseatCareerManager::get().canEndTurn()) {
                 if (entry->ordinal == 1) {
@@ -437,7 +437,7 @@ static void drawStringMenuItem(MenuEntry *entry, const char *string)
     auto packed = getCurrentPackedMenu();
     uint32_t offset = (packed && SwosVM::isSwosPtr(packed)) ? SwosVM::ptrToOffset(packed) : 0;
 
-    if (HotseatCareerManager::get().isWizardActive() && offset == 483353) {
+    if (HotseatCareerManager::get().isWizardActive() && offset == CareerOffsets::kCareerMenu) {
         if (entry->ordinal == 0) {
             int pNum = HotseatCareerManager::get().wizardCurrentPlayer() + 1;
             snprintf(hotseatTextBuf, sizeof(hotseatTextBuf), "PLAYER %d DETAILS", pNum);
@@ -505,7 +505,7 @@ static void drawStringMenuItem(MenuEntry *entry, const char *string)
     }
 
     static char stadiumBtnBuf[32];
-    if (offset == 482233 && swos.g_gameType == kGameTypeCareer) {
+    if (offset == CareerOffsets::kContestMenu && swos.g_gameType == kGameTypeCareer) {
         bool isNat = HotseatInternal::isVmNationalSelector();
         if (!isNat && entry->ordinal == 48) {
             const auto& stad = getCurrentCareerStadium();
@@ -522,7 +522,7 @@ static void drawStringMenuItem(MenuEntry *entry, const char *string)
     }
 
     if (HotseatCareerManager::get().isActive()) {
-        if (offset == 482233) {
+        if (offset == CareerOffsets::kContestMenu) {
             if (entry->ordinal == 0) {
                 int pIdx = HotseatCareerManager::get().activePlayerIndex() + 1;
                 snprintf(hotseatTextBuf, sizeof(hotseatTextBuf), "P%d: %s%s",
@@ -545,7 +545,7 @@ static void drawStringMenuItem(MenuEntry *entry, const char *string)
                          HotseatCareerManager::get().activePlayer().managerName.c_str());
                 string = hotseatTextBuf;
             }
-        } else if (offset == 496147) {
+        } else if (offset == CareerOffsets::kDiyLeagueTournamentMenu) {
             if (entry->ordinal == 0 && string && *string && HotseatCareerManager::get().numPlayers() > 1) {
                 if (strncmp(string, "[P", 2) != 0) {
                     int pIdx = HotseatCareerManager::get().activePlayerIndex() + 1;

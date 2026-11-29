@@ -781,8 +781,8 @@ void onViewResultMatchCompletedLlm()
 
     const char *t1 = t1File->teamName[0] ? t1File->teamName : "HOME";
     const char *t2 = t2File->teamName[0] ? t2File->teamName : "AWAY";
-    int g1 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379094]));
-    int g2 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379096]));
+    int g1 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379070]));
+    int g2 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379072]));
     bool topHuman = (t1File->teamControls == kPlayerCoach || t1File->teamControls == kCoach);
     bool botHuman = (t2File->teamControls == kPlayerCoach || t2File->teamControls == kCoach);
 

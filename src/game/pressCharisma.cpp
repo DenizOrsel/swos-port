@@ -1953,8 +1953,8 @@ void onViewResultMatchPressConference()
     syncPressFromHotseatIfActive();
     applyPendingMatchdayGateReceiptsCharismaBonus();
 
-    int g1 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379094]));
-    int g2 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379096]));
+    int g1 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379070]));
+    int g2 = static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379072]));
 
     PressMatchContext ctx;
     ctx.phase = PressPhase::kPostMatch;

@@ -775,7 +775,7 @@ void HotseatCareerManager::refreshContestMenuUi() const
 
     auto currentMenu = getCurrentMenu();
     auto packed = getCurrentPackedMenu();
-    if (!currentMenu || !packed || !SwosVM::isSwosPtr(packed) || SwosVM::ptrToOffset(packed) != 482233)
+    if (!currentMenu || !packed || !SwosVM::isSwosPtr(packed) || SwosVM::ptrToOffset(packed) != CareerOffsets::kContestMenu)
         return;
 
     if (currentMenu->numEntries > 5) {

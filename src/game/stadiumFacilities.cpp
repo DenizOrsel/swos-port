@@ -1076,10 +1076,10 @@ void onPostMatchStadiumUpdate(bool isPlayedMatch)
     {
         int g1 = isPlayedMatch
             ? static_cast<int>(swos.statsTeam1Goals)
-            : static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379094]));
+            : static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379070]));
         int g2 = isPlayedMatch
             ? static_cast<int>(swos.statsTeam2Goals)
-            : static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379096]));
+            : static_cast<int>(*reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[379072]));
         int clubG = s_matchHumanIsHome ? g1 : g2;
         int oppG = s_matchHumanIsHome ? g2 : g1;
         stadiumRecordMatchForm(s_stadium, clubG, oppG);
@@ -1491,7 +1491,7 @@ bool isCareerHubStadiumAccessible()
     auto packed = getCurrentPackedMenu();
     if (!packed || !SwosVM::isSwosPtr(packed))
         return false;
-    return SwosVM::ptrToOffset(packed) == 482233;
+    return SwosVM::ptrToOffset(packed) == CareerOffsets::kContestMenu;
 }
 
 } // namespace

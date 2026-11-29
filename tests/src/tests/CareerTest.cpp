@@ -150,7 +150,6 @@ void CareerTest::testCareerGermany()
     SWOS_UnitTest::setMenuCallback();
 }
 
-extern void cseg_5A666();
 extern void LoadPoolplyrDat();
 
 void CareerTest::testForeignMarketPlayerLookup()
@@ -159,7 +158,7 @@ void CareerTest::testForeignMarketPlayerLookup()
     // Test player from crash report: team_id = 0x0732 (Green Cross, country 50, team 7), player_ord = 14
     D0 = 0x0732;
     D1 = 14;
-    cseg_5A666();
+    SWOS::cseg_5A666();
 
     auto ptr = A0.asPtr();
     auto teamId = *reinterpret_cast<const uint16_t *>(ptr);
@@ -1117,7 +1116,7 @@ void CareerTest::testHotseatVmFixturesAndPointerRelinking()
         return false;
     });
     swos.g_exitMenu = 0;
-    A6 = 482233; // contestMenu
+    A6 = CareerOffsets::kContestMenu; // contestMenu
     SWOS::ShowMenu();
     assertTrue(menuFrames >= 2);
 
@@ -1325,7 +1324,7 @@ void CareerTest::testHotseatTurkeyTwoPlayerContestMenu()
         return false;
     });
     swos.g_exitMenu = 0;
-    A6 = 482233;
+    A6 = CareerOffsets::kContestMenu;
     SWOS::ShowMenu();
     assertTrue(menuFrames >= 2);
 
@@ -1341,7 +1340,7 @@ void CareerTest::testHotseatTurkeyTwoPlayerContestMenu()
 
         menuFrames = 0;
         swos.g_exitMenu = 0;
-        A6 = 482233;
+        A6 = CareerOffsets::kContestMenu;
         SWOS::ShowMenu();
         assertTrue(menuFrames >= 2);
     }
@@ -1518,7 +1517,7 @@ void CareerTest::testHotseatHighlightMenuContextAndResultTransition()
         auto packed = getCurrentPackedMenu();
         uint32_t packedOfs = (packed && SwosVM::isSwosPtr(packed)) ? SwosVM::ptrToOffset(packed) : 0;
 
-        if (packedOfs == 482233) {
+        if (packedOfs == CareerOffsets::kContestMenu) {
             inMatchFlow = false;
             // On contestMenu, active player + Header team name + selTeamNumber + transfer list MUST always match purple highlight!
             assertFalse(mgr.canEndTurn());
@@ -1577,7 +1576,7 @@ void CareerTest::testHotseatHighlightMenuContextAndResultTransition()
         }
 
         // PlayMatchMenu / pre-match / result screens
-        if (packedOfs == 496147) {
+        if (packedOfs == CareerOffsets::kDiyLeagueTournamentMenu) {
             auto m = getCurrentMenu();
             if (inMatchFlow && m && m->numEntries > 3 && !m->entries()[3].invisible) {
                 // Division fixtures "- MATCH -"
@@ -1603,7 +1602,7 @@ void CareerTest::testHotseatHighlightMenuContextAndResultTransition()
     });
 
     swos.g_exitMenu = 0;
-    A6 = 482233;
+    A6 = CareerOffsets::kContestMenu;
     SWOS::ShowMenu();
 
     assertEqual(playedMatches, 2);
@@ -1709,7 +1708,7 @@ void CareerTest::testHotseatSpecialCupsCompetitionLabelsAndConcurrentEuroCups()
             return false;
         });
         swos.g_exitMenu = 0;
-        A6 = 484087; // viewCompetitionsMenu
+        A6 = CareerOffsets::kViewCompetitionsMenu; // viewCompetitionsMenu
         SWOS::ShowMenu();
         assertTrue(checks >= 1);
     };
@@ -1730,7 +1729,7 @@ void CareerTest::testHotseatSpecialCupsCompetitionLabelsAndConcurrentEuroCups()
         }
         auto packed = getCurrentPackedMenu();
         uint32_t packedOfs = (packed && SwosVM::isSwosPtr(packed)) ? SwosVM::ptrToOffset(packed) : 0;
-        if (packedOfs == 482233) {
+        if (packedOfs == CareerOffsets::kContestMenu) {
             uint16_t seasonFin = *reinterpret_cast<const uint16_t *>(&SwosVM::g_memByte[CareerOffsets::kSeasonFinished]);
             if (seasonFin != 0 || (euro0Played >= 2 && euro1Played >= 2) || nextMatchSteps >= 80) {
                 SetExitMenuFlag();
@@ -1753,7 +1752,7 @@ void CareerTest::testHotseatSpecialCupsCompetitionLabelsAndConcurrentEuroCups()
             selectEntry(10); // NEXT MATCH
             return false;
         }
-        if (packedOfs == 496147 || packedOfs == 493825) {
+        if (packedOfs == CareerOffsets::kDiyLeagueTournamentMenu || packedOfs == CareerOffsets::kDiyCupMenu) {
             auto m = getCurrentMenu();
             if (m && m->numEntries > 5 && !m->entries()[5].invisible && m->entries()[5].onSelect) {
                 selectEntry(5); // - RESULT -
@@ -1766,7 +1765,7 @@ void CareerTest::testHotseatSpecialCupsCompetitionLabelsAndConcurrentEuroCups()
         return false;
     });
     swos.g_exitMenu = 0;
-    A6 = 482233;
+    A6 = CareerOffsets::kContestMenu;
     SWOS::ShowMenu();
     assertTrue(nextMatchSteps >= 2);
     assertTrue(euro0Played > 0);
@@ -1902,7 +1901,7 @@ void CareerTest::testHotseatPlayMatchEuroCupAndTransfersActive()
                 return (e.type == kEntryString && e.string()) ? e.string() : "";
             };
 
-            if (packedOfs == 482233) {
+            if (packedOfs == CareerOffsets::kContestMenu) {
                 SWOS::DrawMenu();
                 assertTrue(m != nullptr && m->numEntries > 7);
 
@@ -1944,7 +1943,7 @@ void CareerTest::testHotseatPlayMatchEuroCupAndTransfersActive()
                 return false;
             }
 
-            if (packedOfs == 496147 || packedOfs == 493825) {
+            if (packedOfs == CareerOffsets::kDiyLeagueTournamentMenu || packedOfs == CareerOffsets::kDiyCupMenu) {
                 const char *title = (m && m->numEntries > 0) ? entryStr(m->entries()[0]) : "";
                 const char *s5 = (m && m->numEntries > 5) ? entryStr(m->entries()[5]) : "";
                 const char *s17 = (m && m->numEntries > 17) ? entryStr(m->entries()[17]) : "";
@@ -1959,7 +1958,7 @@ void CareerTest::testHotseatPlayMatchEuroCupAndTransfersActive()
                         assertTrue(strstr(title, "CHAMPIONS") != nullptr);
                         assertTrue(strstr(title, "WINNERS") == nullptr);
                     } else {
-                        assertEqual(packedOfs, uint32_t{493825});
+                        assertEqual(packedOfs, uint32_t{CareerOffsets::kDiyCupMenu});
                         assertEqual(euroPtr, CareerOffsets::kCupWinnersCupCopy);
                         assertTrue(strstr(title, "WINNERS") != nullptr);
                         assertTrue(strstr(title, "CHAMPIONS") == nullptr);
@@ -1984,7 +1983,7 @@ void CareerTest::testHotseatPlayMatchEuroCupAndTransfersActive()
         });
 
         swos.g_exitMenu = 0;
-        A6 = 482233;
+        A6 = CareerOffsets::kContestMenu;
         SWOS::ShowMenu();
 
         assertTrue(finishedTarget);
@@ -2378,7 +2377,6 @@ void CareerTest::testHotseatMarketExclusionAndExplicitListing()
     extern void cseg_59B41();
     extern void cseg_5A227();
     extern void GetPlayer();
-    extern void cseg_5A666();
 
 #pragma pack(push, 1)
     struct VmMarketEntry {
@@ -2548,7 +2546,7 @@ void CareerTest::testHotseatMarketExclusionAndExplicitListing()
     // cseg_5A666 must resolve listed non-pool reserve #18 safely without hanging
     D0 = poolTeamId;
     D1 = 18;
-    cseg_5A666();
+    SWOS::cseg_5A666();
     const auto *resolvedForeign = reinterpret_cast<const VmPoolPlayerEntry *>(A0.asPtr());
     assertEqual(resolvedForeign->teamId, poolTeamId);
     assertEqual(resolvedForeign->playerOrdinal, static_cast<uint8_t>(18));
@@ -2557,7 +2555,7 @@ void CareerTest::testHotseatMarketExclusionAndExplicitListing()
     // Bounded fallback check for unknown foreign pair (must return immediately without infinite loop)
     D0 = 0xFFFF;
     D1 = 99;
-    cseg_5A666();
+    SWOS::cseg_5A666();
     assertEqual(*reinterpret_cast<const uint16_t *>(A0.asPtr()), static_cast<uint16_t>(0xFFFF));
 
     // Unlist on P1's turn removes cleanly on P0's turn
@@ -3255,7 +3253,7 @@ void CareerTest::testHotseatSaveAndLoadCareerFile()
         assertEqual(*reinterpret_cast<const int16_t *>(&SwosVM::g_memByte[CareerOffsets::kSelTeamNumber]), expectedOtherTeam);
         contestFrames = 0;
         swos.g_exitMenu = 0;
-        A6 = 482233;
+        A6 = CareerOffsets::kContestMenu;
         SWOS::ShowMenu();
         assertTrue(contestFrames >= 2);
 
@@ -5445,7 +5443,7 @@ void CareerTest::testHotseatStartCareerCancelPreservesOrClearsActiveContest()
                 return false;
             }
         }
-        if (ofs == 483353) { // careerMenu wizard
+        if (ofs == CareerOffsets::kCareerMenu) { // careerMenu wizard
             ++wizardCount;
             selectEntry(10); // NEXT PLAYER / CHOOSE CLUB
             return false;

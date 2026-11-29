@@ -380,7 +380,7 @@ void unpackMenu(const void *src, char *dst /* = swos.g_currentMenu */)
         dstEntry = savedEntry;
 
     // Inject native STADIUM and TELEMETRY buttons into the main Career Hub (contestMenu, offset 482233) button grid
-    if (src && SwosVM::isSwosPtr(src) && SwosVM::ptrToOffset(src) == 482233 &&
+    if (src && SwosVM::isSwosPtr(src) && SwosVM::ptrToOffset(src) == CareerOffsets::kContestMenu &&
         swos.g_gameType == kGameTypeCareer && numEntries == 48) {
         auto *entries = reinterpret_cast<MenuEntry *>(dst + sizeof(Menu));
 
@@ -467,7 +467,7 @@ void restoreMenu(const void *menu, int selectedEntry)
 
     auto& hotseat = HotseatCareerManager::get();
     if (hotseat.isActive() && !hotseat.inPlayMatchFlow() &&
-        menu && SwosVM::isSwosPtr(menu) && SwosVM::ptrToOffset(menu) == 482233) {
+        menu && SwosVM::isSwosPtr(menu) && SwosVM::ptrToOffset(menu) == CareerOffsets::kContestMenu) {
         hotseat.syncActivePlayerToHighlightedSlot(true);
     }
 
@@ -475,7 +475,7 @@ void restoreMenu(const void *menu, int selectedEntry)
     cacheMenuItemBackgrounds();
 
     if (hotseat.isActive() && hotseat.pendingOfferPrompt() &&
-        menu && SwosVM::isSwosPtr(menu) && SwosVM::ptrToOffset(menu) == 482233) {
+        menu && SwosVM::isSwosPtr(menu) && SwosVM::ptrToOffset(menu) == CareerOffsets::kContestMenu) {
         hotseat.setPendingOfferPrompt(false);
         if (hotseat.processPendingOffersForActivePlayer()) {
             hotseat.refreshContestMenuUi();
@@ -503,12 +503,12 @@ void activateMenu(const void *menu)
     }
 
     if (HotseatCareerManager::get().isActive() &&
-        m_currentMenu && SwosVM::isSwosPtr(m_currentMenu) && SwosVM::ptrToOffset(m_currentMenu) == 482233) {
+        m_currentMenu && SwosVM::isSwosPtr(m_currentMenu) && SwosVM::ptrToOffset(m_currentMenu) == CareerOffsets::kContestMenu) {
         HotseatCareerManager::get().syncActivePlayerToHighlightedSlot(true);
     }
 
     if (HotseatCareerManager::get().isWizardActive() &&
-        m_currentMenu && SwosVM::isSwosPtr(m_currentMenu) && SwosVM::ptrToOffset(m_currentMenu) == 483353) {
+        m_currentMenu && SwosVM::isSwosPtr(m_currentMenu) && SwosVM::ptrToOffset(m_currentMenu) == CareerOffsets::kCareerMenu) {
         int p = HotseatCareerManager::get().wizardCurrentPlayer();
         if (p > 0) {
             HotseatCareerManager::get().applyWizardDefaultsToVm(p);

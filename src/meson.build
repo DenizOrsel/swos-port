@@ -2,6 +2,16 @@
 c = run_command([python, '-c', getFilesCommand.format('.', '*.cpp')], check: true)
 rawSources = c.stdout().strip().split('\n')
 
+# These are private implementation fragments included by updatePlayers.cpp.
+excludedSources = [
+    'game/updatePlayers/ballProjections.cpp',
+    'game/updatePlayers/foulsAndCards.cpp',
+    'game/updatePlayers/playerActions.cpp',
+    'game/updatePlayers/playerStates.cpp',
+    'game/updatePlayers/playerUpdateCore.cpp',
+    'game/updatePlayers/updateAllPlayers.cpp',
+]
+
 currentSrcDir = meson.current_source_dir()
 sourceFiles = []
 
@@ -9,7 +19,7 @@ sourceFiles = []
 sourceFilenamesToFiles = {}
 
 foreach source : rawSources
-    if not source.endswith('stdinc.cpp')
+    if not source.endswith('stdinc.cpp') and source not in excludedSources
         file = files(source)
         sourceFiles += file
         sourceFilenamesToFiles += {source: file}

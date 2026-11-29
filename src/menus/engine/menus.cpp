@@ -45,7 +45,7 @@ static void executeEndTurn(bool fromSubMenu)
         SetExitMenuFlag();
     } else {
         mgr.setPendingOfferPrompt(false);
-        A6 = 482233;
+        A6 = CareerOffsets::kContestMenu;
         SWOS::ActivateMenu();
         mgr.processPendingOffersForActivePlayer();
     }
@@ -59,7 +59,7 @@ void selectEntry(MenuEntry *entry, int controlMask /* = kShortFireMask */)
         uint32_t currentPackedOfs = (currentPacked && SwosVM::isSwosPtr(currentPacked)) ? SwosVM::ptrToOffset(currentPacked) : 0;
 
         // Career Wizard: Handle NEXT PLAYER / CHOOSE CLUB in careerMenu (offset 483353)
-        if (currentPackedOfs == 483353) {
+        if (currentPackedOfs == CareerOffsets::kCareerMenu) {
             if (HotseatCareerManager::get().isWizardActive()) {
                 if (entry->ordinal == 10) {
                     int p = HotseatCareerManager::get().wizardCurrentPlayer();
@@ -107,7 +107,7 @@ void selectEntry(MenuEntry *entry, int controlMask /* = kShortFireMask */)
         if (HotseatCareerManager::get().isActive()) {
             uint32_t offset = currentPackedOfs;
 
-            if (offset == 482233) {
+            if (offset == CareerOffsets::kContestMenu) {
                 // contestMenu (Career Hub)
                 auto& mgr = HotseatCareerManager::get();
                 if (mgr.numPlayers() > 1) {
@@ -117,7 +117,7 @@ void selectEntry(MenuEntry *entry, int controlMask /* = kShortFireMask */)
                     }
                     mgr.syncActivePlayerToHighlightedSlot(true);
                 }
-            } else if (offset == 496147) {
+            } else if (offset == CareerOffsets::kDiyLeagueTournamentMenu) {
                 // DIY_leagueTournamentMenu (League Table / Fixtures screen)
                 if (entry->ordinal == 1) {
                     if (HotseatCareerManager::get().numPlayers() > 1 &&
@@ -325,7 +325,7 @@ void selectEntry(MenuEntry *entry, int controlMask /* = kShortFireMask */)
         };
 
         auto& flowMgr = HotseatCareerManager::get();
-        bool isMatchFlow = currentPackedOfs == 482233 && flowMgr.isActive() && flowMgr.numPlayers() > 1 &&
+        bool isMatchFlow = currentPackedOfs == CareerOffsets::kContestMenu && flowMgr.isActive() && flowMgr.numPlayers() > 1 &&
                            (entry->ordinal == 7 || entry->ordinal == 10);
         {
             PlayMatchFlowGuard guard(flowMgr, isMatchFlow);
@@ -335,7 +335,7 @@ void selectEntry(MenuEntry *entry, int controlMask /* = kShortFireMask */)
 
         restore68kRegisters();
 
-        if (currentPackedOfs == 482233) {
+        if (currentPackedOfs == CareerOffsets::kContestMenu) {
             auto& mgr = HotseatCareerManager::get();
             if (mgr.isActive() && mgr.pendingOfferPrompt()) {
                 mgr.setPendingOfferPrompt(false);

@@ -1088,10 +1088,10 @@ void HotseatCareerManager::lookupForeignPoolPlayer()
         }
     }
 
-    const auto *pool = reinterpret_cast<const PoolPlayerEntry *>(&SwosVM::g_memByte[CareerOffsets::kPoolplyrDatBuffer]);
+    auto *pool = reinterpret_cast<PoolPlayerEntry *>(swos.poolplyrDatBuffer);
     for (int i = 0; i < kPoolPlyrCount; ++i) {
         if (pool[i].teamId == teamId && pool[i].playerOrdinal == ord) {
-            A0 = static_cast<uint32_t>(CareerOffsets::kPoolplyrDatBuffer + static_cast<size_t>(i) * sizeof(PoolPlayerEntry));
+            A0 = &pool[i];
             return;
         }
     }
